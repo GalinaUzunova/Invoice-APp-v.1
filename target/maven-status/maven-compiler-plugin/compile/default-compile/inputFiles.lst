@@ -1,0 +1,10 @@
+C:\Users\gbuzu\Desktop\invoiceing app v.01\src\main\java\com\example\invoiceing\config\SecurityConfig.java
+C:\Users\gbuzu\Desktop\invoiceing app v.01\src\main\java\com\example\invoiceing\controller\AuthController.java
+C:\Users\gbuzu\Desktop\invoiceing app v.01\src\main\java\com\example\invoiceing\controller\HomeController.java
+C:\Users\gbuzu\Desktop\invoiceing app v.01\src\main\java\com\example\invoiceing\dto\RegistrationForm.java
+C:\Users\gbuzu\Desktop\invoiceing app v.01\src\main\java\com\example\invoiceing\exception\GlobalExceptionHandler.java
+C:\Users\gbuzu\Desktop\invoiceing app v.01\src\main\java\com\example\invoiceing\exception\UserAlreadyExistsException.java
+C:\Users\gbuzu\Desktop\invoiceing app v.01\src\main\java\com\example\invoiceing\InvoiceingApplication.java
+C:\Users\gbuzu\Desktop\invoiceing app v.01\src\main\java\com\example\invoiceing\model\User.java
+C:\Users\gbuzu\Desktop\invoiceing app v.01\src\main\java\com\example\invoiceing\repository\UserRepository.java
+C:\Users\gbuzu\Desktop\invoiceing app v.01\src\main\java\com\example\invoiceing\service\UserService.java
