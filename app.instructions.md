@@ -86,6 +86,28 @@ This instruction file defines the coding standards, best practices, and security
 - Review security settings whenever authentication, authorization, or data access changes.
 - Keep configuration flexible and environment-agnostic.
 
+- After any code change: always compile and run the application locally before committing or opening a PR. This helps catch compile-time and runtime configuration issues early. A minimal verification workflow:
+  - Compile: `mvn -DskipTests compile`
+  - Run: `mvn -DskipTests spring-boot:run` (or run with profile: `mvn -DskipTests spring-boot:run -Dspring-boot.run.profiles=dev`)
+  - Run a few smoke calls against critical endpoints and fix failures before pushing changes.
+  - If using an IDE, run the same compile and a local run there as additional verification.
+
+## Developer Mode (recommended)
+
+Use Spring profiles to enable developer-friendly settings without affecting production. Create `src/main/resources/application-dev.properties` and enable it with `-Dspring.profiles.active=dev` or by setting `spring.profiles.active=dev` locally.
+
+Suggested `application-dev.properties` values (only for local development):
+
+- `spring.profiles.active=dev`
+- `spring.thymeleaf.cache=false`
+- `logging.level.root=DEBUG`
+- `spring.jpa.show-sql=true`
+- `spring.jpa.properties.hibernate.format_sql=true`
+- `spring.jpa.hibernate.ddl-auto=update` # or create-drop for disposable dev DBs
+- `spring.datasource.hikari.maximum-pool-size=5`
+
+Only enable these settings on developer machines or CI test jobs. Do NOT commit production secrets or enable verbose logging in production.
+
 ## Summary
 
 Use this document as the authoritative guide for implementing functionality in the Invoiceing application. Apply Java fundamentals, Spring Boot standards, and security rules consistently to keep the codebase maintainable, secure, and easy to understand.

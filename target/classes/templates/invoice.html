@@ -1,0 +1,175 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Invoices</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+      <div class="container">
+        <a class="navbar-brand" th:href="@{/}">
+          <svg
+            width="30"
+            height="30"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            class="me-2"
+          >
+            <rect x="2" y="2" width="20" height="20" rx="4" fill="#0d6efd" />
+            <path
+              d="M6 12h12M6 8h12M6 16h12"
+              stroke="white"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          Personal Accountant
+        </a>
+        <div class="collapse navbar-collapse">
+          <ul class="navbar-nav">
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Services</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" th:href="@{/invoices}">Invoices</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" th:href="@{/quotations}"
+                    >Quotations</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" th:href="@{/calculators}"
+                    >Calculator</a
+                  >
+                </li>
+              </ul>
+            </li>
+          </ul>
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a th:href="@{/logout}" class="btn btn-outline-secondary">Exit</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container py-4">
+      <div class="card mb-4 p-3">
+        <h2>Create Invoice</h2>
+        <form th:action="@{/invoices}" method="post" class="row g-3">
+          <input
+            type="hidden"
+            th:name="${_csrf.parameterName}"
+            th:value="${_csrf.token}"
+          />
+          <div class="col-md-3">
+            <label class="form-label">Invoice #</label>
+            <input name="invoiceNumber" class="form-control" required />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Item description</label>
+            <input name="description" class="form-control" required />
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Qty</label>
+            <input
+              name="quantity"
+              type="number"
+              class="form-control"
+              value="1"
+            />
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Unit price</label>
+            <input
+              name="unitPrice"
+              type="number"
+              step="0.01"
+              class="form-control"
+              value="0.00"
+            />
+          </div>
+          <div class="col-md-1 align-self-end">
+            <button class="btn btn-primary">Create</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card p-3">
+        <h2>Invoices</h2>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Invoice #</th>
+              <th>Date</th>
+              <th>Items</th>
+              <th>Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="invoice : ${invoices}">
+              <td>
+                <div th:text="${invoice.invoiceNumber}">INV-001</div>
+                <form
+                  th:action="@{/invoices/{id}/edit(id=${invoice.id})}"
+                  method="post"
+                  class="d-flex mt-2"
+                >
+                  <input
+                    type="hidden"
+                    th:name="${_csrf.parameterName}"
+                    th:value="${_csrf.token}"
+                  />
+                  <input
+                    name="invoiceNumber"
+                    class="form-control form-control-sm me-2"
+                    th:placeholder="${invoice.invoiceNumber}"
+                  />
+                  <button class="btn btn-sm btn-outline-secondary">Save</button>
+                </form>
+              </td>
+              <td th:text="${invoice.createdAt}">2026-01-01</td>
+              <td>
+                <table class="table table-sm">
+                  <thead>
+                    <tr>
+                      <th>Description</th>
+                      <th>Qty</th>
+                      <th>Unit Price</th>
+                      <th>Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr th:each="item : ${invoice.items}">
+                      <td th:text="${item.description}">Item</td>
+                      <td th:text="${item.quantity}">1</td>
+                      <td th:text="${item.unitPrice}">0.00</td>
+                      <td th:text="${item.amount}">0.00</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+              <td th:text="${formattedSubtotals[invoice.id]}">0.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

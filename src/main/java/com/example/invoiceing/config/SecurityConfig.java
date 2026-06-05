@@ -22,12 +22,13 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http, UserService userService) throws Exception {
         http
             .authorizeHttpRequests(authorize -> authorize
-                .requestMatchers("/css/**", "/js/**", "/register", "/h2-console/**").permitAll()
+                .requestMatchers("/css/**", "/js/**", "/register", "/h2-console/**", "/api/**").permitAll()
                 .anyRequest().authenticated()
             )
             .userDetailsService(userService)
             .formLogin(form -> form
                 .loginPage("/login")
+                .defaultSuccessUrl("/", true)
                 .permitAll()
             )
             .logout(logout -> logout.permitAll())
